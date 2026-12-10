@@ -1,0 +1,23 @@
+name: cv-patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - cv-patch.b64
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply CV PDF
+        run: |
+          set -e
+          base64 -d cv-patch.b64 > assets/Sherif-Ebrahim-Salem-CV.pdf
+          rm cv-patch.b64
+          git config user.name "sheriffsalem"
+          git config user.email "sherifebrahim662@gmail.com"
+          git add -A assets/Sherif-Ebrahim-Salem-CV.pdf cv-patch.b64
+          git commit -m "Update CV PDF with the new portfolio URL"
+          git push
